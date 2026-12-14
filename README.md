@@ -26,7 +26,9 @@ Host it on a VM (EC2, ACE Cloud, DigitalOcean…), not Vercel: Frappe needs long
 
 ## Production (salescrm.newral.in)
 
-Server: 45.194.3.204, folder `~/CRM-SALES`, `.env` there holds the passwords (`ADMIN_PASSWORD` is the Administrator login). The CRM listens on 127.0.0.1:8090; the host's nginx (`deploy/nginx-crm.conf`) and certbot handle HTTPS.
+Server (since 2026-12-14): Hostinger VPS 200.97.179.11, shared with the Synappses LMS, folder `/root/CRM-SALES`. `.env` there holds the passwords (`ADMIN_PASSWORD` is the Administrator login). The CRM listens on 127.0.0.1:8090; host nginx (`/etc/nginx/sites-available/crm.conf`) proxies to it, and certbot (webroot `/var/www/certbot`) renews HTTPS automatically. Build the image with the CPU capped so the LMS stays responsive (a buildx `docker-container` builder, then `docker update --cpus 1` on it).
+
+Off-server copies: the laptop task "Newral CRM Backup Pull" runs `scripts/pull-backups.ps1` daily and keeps 30 days in `D:\Newral\CRM-backups` (S3 is not set up on this server).
 
 **Update to the latest code:**
 ```bash
